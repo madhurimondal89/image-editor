@@ -1,0 +1,298 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dose Design System Tokens (matched to imagecompress.in suite) */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  --color-paper: oklch(97.6% 0.011 88);
+  --color-paper-2: oklch(96.5% 0.02 160);
+  --color-paper-3: oklch(93% 0.036 160);
+  --color-ink: oklch(21% 0.025 170);
+  --color-ink-2: oklch(31% 0.02 170);
+  --color-muted: oklch(49% 0.024 165);
+  --color-rule: oklch(86.5% 0.022 140);
+
+  --color-accent: oklch(50% 0.13 160);
+  --color-accent-deep: oklch(42% 0.11 162);
+  --color-accent-soft: oklch(88% 0.08 160);
+  --color-accent-ink: oklch(99% 0.006 160);
+  --color-focus: oklch(45% 0.14 160);
+
+  --glint: oklch(99.6% 0.005 160);
+  --color-surface-card: var(--glint);
+  --color-surface-tray: var(--color-paper-2);
+  --color-footer-bg: var(--color-ink);
+  --color-footer-ink: var(--color-paper-2);
+  --color-footer-muted: var(--color-paper-3);
+
+  --font-display: 'Schibsted Grotesk', ui-sans-serif, sans-serif;
+  --font-body: 'Instrument Sans', ui-sans-serif, sans-serif;
+  --font-outlier: 'DM Mono', ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 24px 48px -24px oklch(40% 0.08 165 / 0.35);
+  --tracking-display: -0.03em;
+  --display-weight: 700;
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-muted) var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+  }
+}
+
+/* Site Header */
+.site-header {
+  width: 100%;
+  background-color: var(--color-surface-card);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-sm) var(--space-lg);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  text-decoration: none;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  border-radius: var(--radius-input);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.main-nav a:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+/* Dose Card & Upload Area */
+.dose-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dose-main {
+  width: 100%;
+  max-width: 1200px;
+  margin: var(--space-xl) auto var(--space-2xl);
+  padding: 0 var(--space-md);
+  flex-grow: 1;
+}
+
+.dose-card {
+  background-color: var(--color-surface-card);
+  width: 100%;
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.dose-upload-area {
+  position: relative;
+  display: block;
+  border: 1.5px dashed var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl) var(--space-lg);
+  cursor: pointer;
+  background-color: var(--color-surface-tray);
+  text-align: center;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.dose-upload-area:hover,
+.dose-upload-area.drag-over {
+  border-color: var(--color-accent);
+  background-color: var(--color-paper-3);
+  transform: translateY(-2px);
+}
+
+.font-mono-label {
+  font-family: var(--font-outlier);
+}
+
+/* SEO Accordion */
+.seo-content-section {
+  background-color: var(--color-surface-card);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-xl);
+  text-align: left;
+  box-shadow: var(--shadow-card);
+}
+
+.accordion-item {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: var(--space-md) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.accordion-header:hover {
+  color: var(--color-accent-deep);
+}
+
+.accordion-icon {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Site Footer */
+.site-footer {
+  width: 100%;
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-ink);
+  padding: var(--space-xl) var(--space-md);
+  margin-top: auto;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.copyright {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-footer-muted);
+  margin-bottom: var(--space-md);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.footer-nav a {
+  color: var(--color-footer-ink);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.footer-nav a:hover {
+  color: var(--color-accent-soft);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: var(--space-xs) var(--space-md);
+  }
+  .dose-main {
+    margin: var(--space-md) auto var(--space-xl);
+    padding: 0 var(--space-sm);
+  }
+  .dose-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
