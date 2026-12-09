@@ -266,7 +266,7 @@ export default function ImageEditorTool() {
             <div className="dose-card text-center">
               <div className="mb-7">
                 <h1 className="text-[clamp(1.75rem,3.2vw,2.35rem)] font-bold text-[var(--color-ink)] mb-2">
-                  Image Editor Pro
+                  Image Editor Pro – Free Online Photo Editor
                 </h1>
                 <p className="text-[var(--color-muted)] text-base">
                   Adjust colors, apply filters, crop, rotate, draw, add text &amp; frames — 100% in your browser.
@@ -302,31 +302,55 @@ export default function ImageEditorTool() {
             <div className="seo-content-section">
               {[
                 {
-                  title: 'How to Edit Images Online',
-                  body: 'Drop or select any image from your device. Use the right-hand studio panel to adjust brightness, contrast, saturation, sharpness, and temperature, apply one-click filter presets, rotate or flip, draw freehand, add custom text, crop, or wrap with frames. When ready, choose PNG, JPG, or WEBP and click Download.',
+                  title: 'How to Edit Images Online in Your Browser',
+                  paragraphs: [
+                    'Editing photos with Image Editor Pro is fast, private, and requires zero software installation. Start by dragging and dropping any JPG, PNG, WebP, BMP, or GIF file into the upload tray above, or click to select an image from your computer or phone.',
+                    'Once your photo opens on the canvas, use the seven studio tabs on the right to fine-tune every detail. Switch between Adjust, Presets, Transform, Draw, Text, Crop, and Frame without losing your previous edits. When you are happy with the preview, pick PNG, JPG, or WebP in the top toolbar and click Download to save the finished image instantly.',
+                  ],
+                },
+                {
+                  title: '7 Built-In Studio Tools for Complete Photo Control',
+                  paragraphs: [
+                    'The Adjust panel gives you precision sliders for brightness, contrast, saturation, hue rotation, Gaussian blur, sharpness, color temperature, vignette, grayscale, sepia, invert, and opacity. If you prefer a quick look, the Presets tab offers curated one-click filters that balance tone and color automatically.',
+                    'Need to fix orientation or framing? Open Transform to rotate in 90-degree steps, dial in a custom angle, or flip horizontally and vertically. Use Crop to drag a clean selection directly on the canvas, Draw to sketch freehand annotations with custom brush colors and sizes, Text to place custom typography anywhere on your photo, and Frame to add solid or double borders with rounded corners.',
+                  ],
                 },
                 {
                   title: 'Why Choose Image Editor Pro',
-                  body: 'All editing runs 100% locally in your browser using HTML5 Canvas — your photos never leave your device or touch any server. Zero sign-ups, zero watermarks, and instant exports.',
+                  paragraphs: [
+                    'Unlike traditional cloud editors that upload your personal photos, ID documents, or design drafts to external servers, Image Editor Pro runs 100% locally inside your browser using HTML5 Canvas. Your files never leave your device, which means zero upload wait times, zero server storage, and complete privacy.',
+                    'Every tool is completely free with no account sign-ups, no daily usage caps, and no watermarks stamped onto your exported images. Whether you are preparing product photos for an online store, polishing a blog banner, annotating a screenshot, or cropping a profile picture, you get desktop-grade editing speed right in your browser.',
+                  ],
                 },
                 {
                   title: 'Frequently Asked Questions (FAQ)',
-                  body: 'Is it free? Yes, completely free with no limits. Are my photos private? Yes, processing happens strictly in memory inside your browser. What formats are supported? You can open JPG, PNG, WEBP, BMP, or GIF and export as PNG, JPG, or WEBP.',
+                  paragraphs: [
+                    'Is Image Editor Pro free to use? Yes. All seven editing panels and export formats (PNG, JPG, and WebP) are 100% free with no watermarks or hidden paywalls.',
+                    'Are my images safe and private? Yes. Because every filter, crop, drawing stroke, and export is computed strictly in memory on your own device, your photos are never uploaded to or stored on any server.',
+                    'Which format should I choose when downloading? Choose PNG when you need lossless quality or want to preserve transparent backgrounds for logos and UI screenshots. Choose JPG for smaller photographic files, or WebP for modern websites that need fast loading times with high visual clarity.',
+                  ],
                 },
               ].map((item, idx) => (
                 <div className="accordion-item" key={item.title}>
                   <button
                     className="accordion-header"
+                    aria-expanded={openFaq === idx}
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   >
                     <span>{item.title}</span>
                     <span className="accordion-icon">{openFaq === idx ? '−' : '+'}</span>
                   </button>
-                  {openFaq === idx && (
-                    <div className="pb-4 text-sm leading-relaxed text-[var(--color-ink-2)]">
-                      {item.body}
-                    </div>
-                  )}
+                  <div
+                    className={
+                      openFaq === idx
+                        ? 'pb-4 text-sm leading-relaxed text-[var(--color-ink-2)] space-y-2'
+                        : 'hidden'
+                    }
+                  >
+                    {item.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx}>{p}</p>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

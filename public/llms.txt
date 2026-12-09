@@ -1,0 +1,25 @@
+# Image Editor Pro
+
+> Free, 100% client-side online photo editor at https://imageeditor.imagecompress.in/
+
+Image Editor Pro is part of the ImageCompress.in browser-based image toolkit. All editing runs locally in the user's browser using HTML5 Canvas with zero server uploads.
+
+## Features
+- Color & Tone Adjustments: Brightness, contrast, saturation, hue, blur, sharpness, temperature, vignette, grayscale, sepia, invert, and opacity.
+- One-Click Filter Presets: Instant color grades and photo styles.
+- Transform: Rotate, custom angle rotation, horizontal flip, and vertical flip.
+- Freehand Draw: Brush tool with custom color, size, undo, and clear controls.
+- Text Overlay: Custom text with font family, size, color, and position controls.
+- Crop: Interactive canvas crop selection.
+- Frames: Solid and double borders with customizable color, thickness, and corner radius.
+- Export Formats: PNG, JPG, and WebP.
+
+## Pages
+- Home / Editor: https://imageeditor.imagecompress.in/
+- Complete Guide: https://imageeditor.imagecompress.in/guide
+
+## Related Tools
+- Image Compressor Pro: https://image-compressor.imagecompress.in/
+- Image to PDF: https://image-to-pdf.imagecompress.in/
+- Convert to JPG: https://convert-to-jpg.imagecompress.in/
+- Convert from JPG: https://convert-from-jpg.imagecompress.in/
