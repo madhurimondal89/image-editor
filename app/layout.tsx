@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Image Editor Pro - Free Online Photo Editor | ImageCompress.in",
+  title: "Image Editor Pro - Free Online Photo Editor | ImageCompress",
   description:
-    "A fast, free, and 100% client-side online image editor. Adjust brightness, contrast, filters, crop, rotate, draw, add text & frames directly in your browser with zero server uploads.",
+    "Fast, free, 100% client-side online image editor. Adjust colors, apply filters, crop, rotate, draw, add text and frames in your browser with zero uploads.",
   keywords: [
     "image editor",
     "online photo editor",
