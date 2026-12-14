@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useMemo } from 'react';
-import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
 import EditorCanvas from './EditorCanvas';
 import AdjustmentsPanel from './AdjustmentsPanel';
 import FilterPresetsPanel, { PRESETS } from './FilterPresetsPanel';
@@ -234,31 +234,7 @@ export default function ImageEditorTool() {
 
   return (
     <div className="dose-page">
-      <header className="site-header">
-        <div className="header-content">
-          <a href="/" className="logo">
-            <img src="/logo.png" alt="ImageCompress Logo" />
-          </a>
-          <nav className="main-nav" aria-label="Main Navigation">
-            <Link href="/guide">Guide</Link>
-            <a href="https://www.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Home
-            </a>
-            <a href="https://image-compressor.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Image Compressor
-            </a>
-            <a href="https://image-to-pdf.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Image to PDF
-            </a>
-            <a href="https://convert-to-jpg.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Convert to JPG
-            </a>
-            <a href="https://convert-from-jpg.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Convert from JPG
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader activePage="editor" />
 
       <main className="dose-main">
         {!selectedImage ? (

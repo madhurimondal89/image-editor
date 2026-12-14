@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import SiteHeader from '../components/SiteHeader';
 
 export const metadata: Metadata = {
   title: 'Complete Guide to Online Image Editing | Image Editor Pro',
@@ -13,32 +14,7 @@ export const metadata: Metadata = {
 export default function GuidePage() {
   return (
     <div className="dose-page">
-      <header className="site-header">
-        <div className="header-content">
-          <Link href="/" className="logo">
-            <img src="/logo.png" alt="ImageCompress Logo" />
-          </Link>
-          <nav className="main-nav" aria-label="Main Navigation">
-            <Link href="/">Image Editor</Link>
-            <Link href="/guide">Guide</Link>
-            <a href="https://www.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Home
-            </a>
-            <a href="https://image-compressor.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Image Compressor
-            </a>
-            <a href="https://image-to-pdf.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Image to PDF
-            </a>
-            <a href="https://convert-to-jpg.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Convert to JPG
-            </a>
-            <a href="https://convert-from-jpg.imagecompress.in/" target="_blank" rel="noopener noreferrer">
-              Convert from JPG
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader activePage="guide" />
 
       <main className="dose-main">
         <div className="max-w-[800px] mx-auto">
